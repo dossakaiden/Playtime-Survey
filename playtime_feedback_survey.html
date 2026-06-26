@@ -1,0 +1,182 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{max-width:600px;margin:0 auto;padding:2rem 1rem 3rem}
+.header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:0.5px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.logo-icon{width:36px;height:36px;background:#1B3A5C;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.logo-icon i{color:#fff;font-size:18px}
+.logo-name{font-size:17px;font-weight:500;color:var(--text-primary)}
+.header h1{font-size:22px;font-weight:500;color:var(--text-primary);margin-bottom:6px}
+.header p{font-size:14px;color:var(--text-secondary);line-height:1.6}
+.progress-bar{height:3px;background:var(--border);border-radius:2px;margin-bottom:2rem;overflow:hidden}
+.progress-fill{height:100%;background:#1B3A5C;border-radius:2px;transition:width 0.4s ease}
+.question{margin-bottom:2rem;padding:1.25rem;background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px}
+.q-label{font-size:11px;font-weight:500;letter-spacing:0.06em;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px}
+.q-text{font-size:15px;font-weight:500;color:var(--text-primary);line-height:1.5;margin-bottom:1rem}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;align-items:center;gap:10px;padding:10px 14px;border:0.5px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:border-color 0.15s,background 0.15s;background:var(--surface-1)}
+.option:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.option.selected{border-color:#1B3A5C;background:#EEF3F8}
+.option input{display:none}
+.option-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color 0.15s}
+.option.selected .option-dot{border-color:#1B3A5C;background:#1B3A5C}
+.option.selected .option-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.check-dot{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--border-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color 0.15s}
+.option.selected .check-dot{border-color:#1B3A5C;background:#1B3A5C}
+.option.selected .check-dot::after{content:'✓';color:#fff;font-size:10px;line-height:1}
+.opt-text{font-size:14px;color:var(--text-primary)}
+textarea{width:100%;padding:10px 12px;border:0.5px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:var(--font-sans);color:var(--text-primary);background:var(--surface-1);resize:vertical;min-height:80px;line-height:1.6}
+textarea:focus{outline:none;border-color:#1B3A5C}
+.submit-btn{width:100%;padding:12px;background:#1B3A5C;color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:500;cursor:pointer;transition:opacity 0.15s;font-family:var(--font-sans)}
+.submit-btn:hover{opacity:0.88}
+.submit-btn:disabled{opacity:0.45;cursor:not-allowed}
+.thank-you{display:none;text-align:center;padding:3rem 1rem}
+.ty-icon{width:56px;height:56px;background:#EEF3F8;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.ty-icon i{color:#1B3A5C;font-size:26px}
+.ty-title{font-size:20px;font-weight:500;color:var(--text-primary);margin-bottom:8px}
+.ty-body{font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:1.5rem}
+.ty-link{font-size:13px;color:#1B3A5C}
+.error-hint{font-size:12px;color:var(--text-danger,#c0392b);margin-top:6px;display:none}
+</style>
+
+<div class="wrap">
+  <div id="survey-form">
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon"><i class="ti ti-speakerphone" aria-hidden="true"></i></div>
+        <span class="logo-name">Playtime Sports</span>
+      </div>
+      <h1>Quick check-in — 3 minutes</h1>
+      <p>You've had Playtime for about a week. Five quick questions to help us understand how it's going for you.</p>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+
+    <div class="question" id="q1">
+      <div class="q-label">Question 1 of 6</div>
+      <div class="q-text">How easy was it to get your team set up on Playtime?</div>
+      <div class="options" data-type="single" data-q="1">
+        <label class="option"><input type="radio" name="q1" value="Really easy — done in minutes"><div class="option-dot"></div><span class="opt-text">Really easy — done in minutes</span></label>
+        <label class="option"><input type="radio" name="q1" value="Mostly easy, a couple hiccups"><div class="option-dot"></div><span class="opt-text">Mostly easy, a couple hiccups</span></label>
+        <label class="option"><input type="radio" name="q1" value="It took some figuring out"><div class="option-dot"></div><span class="opt-text">It took some figuring out</span></label>
+        <label class="option"><input type="radio" name="q1" value="Honestly pretty frustrating"><div class="option-dot"></div><span class="opt-text">Honestly pretty frustrating</span></label>
+      </div>
+    </div>
+
+    <div class="question" id="q2">
+      <div class="q-label">Question 2 of 6</div>
+      <div class="q-text">Did your parents and players successfully join the team?</div>
+      <div class="options" data-type="single" data-q="2">
+        <label class="option"><input type="radio" name="q2" value="Yes, most or all of them joined"><div class="option-dot"></div><span class="opt-text">Yes, most or all of them joined</span></label>
+        <label class="option"><input type="radio" name="q2" value="Some joined, some didn't"><div class="option-dot"></div><span class="opt-text">Some joined, some didn't</span></label>
+        <label class="option"><input type="radio" name="q2" value="Barely anyone joined"><div class="option-dot"></div><span class="opt-text">Barely anyone joined</span></label>
+        <label class="option"><input type="radio" name="q2" value="I haven't tried yet"><div class="option-dot"></div><span class="opt-text">I haven't tried yet</span></label>
+      </div>
+    </div>
+
+    <div class="question" id="q3">
+      <div class="q-label">Question 3 of 6</div>
+      <div class="q-text">Which features have you actually used so far? <span style="font-size:13px;font-weight:400;color:var(--text-muted)">Select all that apply</span></div>
+      <div class="options" data-type="multi" data-q="3">
+        <label class="option"><input type="checkbox" name="q3" value="Rosters"><div class="check-dot"></div><span class="opt-text">Rosters</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="Schedules"><div class="check-dot"></div><span class="opt-text">Schedules</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="Messaging"><div class="check-dot"></div><span class="opt-text">Messaging</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="Scorekeeping"><div class="check-dot"></div><span class="opt-text">Scorekeeping</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="Broadcasting"><div class="check-dot"></div><span class="opt-text">Broadcasting</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="Printable Schedules"><div class="check-dot"></div><span class="opt-text">Printable Schedules</span></label>
+        <label class="option"><input type="checkbox" name="q3" value="None yet"><div class="check-dot"></div><span class="opt-text">None yet</span></label>
+      </div>
+    </div>
+
+    <div class="question" id="q4">
+      <div class="q-label">Question 4 of 6</div>
+      <div class="q-text">Were you aware that Playtime includes Smart Rosters, Smart Schedules, and live game broadcasting — all for free?</div>
+      <div class="options" data-type="single" data-q="4">
+        <label class="option"><input type="radio" name="q4" value="Yes, I knew about all of them"><div class="option-dot"></div><span class="opt-text">Yes, I knew about all of them</span></label>
+        <label class="option"><input type="radio" name="q4" value="I knew about some but not all"><div class="option-dot"></div><span class="opt-text">I knew about some but not all</span></label>
+        <label class="option"><input type="radio" name="q4" value="I didn't realize those were included"><div class="option-dot"></div><span class="opt-text">I didn't realize those were included</span></label>
+      </div>
+    </div>
+
+    <div class="question" id="q5">
+      <div class="q-label">Question 5 of 6</div>
+      <div class="q-text">The Playtime PRO plan is $30 for a full season — up to 50 players plus broadcasting. Based on what you've seen this week, does that feel worth it?</div>
+      <div class="options" data-type="single" data-q="5">
+        <label class="option"><input type="radio" name="q5" value="Yes, easy yes"><div class="option-dot"></div><span class="opt-text">Yes, easy yes</span></label>
+        <label class="option"><input type="radio" name="q5" value="Probably, depending on a feature or two"><div class="option-dot"></div><span class="opt-text">Probably, depending on a feature or two</span></label>
+        <label class="option"><input type="radio" name="q5" value="Not sure yet"><div class="option-dot"></div><span class="opt-text">Not sure yet</span></label>
+        <label class="option"><input type="radio" name="q5" value="Probably not"><div class="option-dot"></div><span class="opt-text">Probably not</span></label>
+        <label class="option"><input type="radio" name="q5" value="Definitely not"><div class="option-dot"></div><span class="opt-text">Definitely not</span></label>
+      </div>
+    </div>
+
+    <div class="question" id="q6">
+      <div class="q-label">Question 6 of 6</div>
+      <div class="q-text">What would make Playtime a clear yes for your team this season?</div>
+      <textarea id="opentext" placeholder="Anything that comes to mind — features, friction, what's missing..."></textarea>
+    </div>
+
+    <div id="submit-error" class="error-hint" style="display:none;margin-bottom:12px">Please answer all questions before submitting.</div>
+    <button class="submit-btn" id="submit-btn" onclick="submitSurvey()">Submit feedback</button>
+  </div>
+
+  <div class="thank-you" id="thank-you">
+    <div class="ty-icon"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+    <div class="ty-title">Thanks for the feedback</div>
+    <div class="ty-body">Your answers help us make Playtime better for coaches and families. We really appreciate you taking the time.</div>
+    <a href="https://playtime.net" class="ty-link">Back to playtime.net →</a>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.options').forEach(function(group){
+  var type=group.dataset.type;
+  group.querySelectorAll('.option').forEach(function(opt){
+    opt.addEventListener('click',function(){
+      if(type==='single'){
+        group.querySelectorAll('.option').forEach(function(o){o.classList.remove('selected')});
+        opt.classList.add('selected');
+        var inp=opt.querySelector('input');
+        if(inp)inp.checked=true;
+      } else {
+        opt.classList.toggle('selected');
+        var inp=opt.querySelector('input');
+        if(inp)inp.checked=!inp.checked;
+      }
+      updateProgress();
+    });
+  });
+});
+
+function updateProgress(){
+  var answered=0,total=6;
+  for(var i=1;i<=5;i++){
+    var sel=document.querySelectorAll('#q'+i+' .option.selected');
+    if(sel.length>0)answered++;
+  }
+  var txt=document.getElementById('opentext').value.trim();
+  if(txt.length>0)answered++;
+  var pct=Math.round((answered/total)*100);
+  document.getElementById('progress').style.width=pct+'%';
+}
+
+document.getElementById('opentext').addEventListener('input',updateProgress);
+
+function submitSurvey(){
+  var missing=false;
+  for(var i=1;i<=5;i++){
+    var sel=document.querySelectorAll('#q'+i+' .option.selected');
+    if(sel.length===0){missing=true;break;}
+  }
+  var err=document.getElementById('submit-error');
+  if(missing){
+    err.style.display='block';
+    return;
+  }
+  err.style.display='none';
+  document.getElementById('survey-form').style.display='none';
+  document.getElementById('thank-you').style.display='block';
+}
+</script>
